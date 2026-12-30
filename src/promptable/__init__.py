@@ -10,9 +10,11 @@ from promptable.transforms import (
     CAMOUFLAGE_TRANSFORMS,
     INJECTION_TRANSFORMS,
     OBFUSCATION_TRANSFORMS,
+    POEM_REWRITE_INSTRUCTION,
     PREFIX_PHRASE,
     QUESTIONNAIRE_COVER_STORY,
     REPLY_OBFUSCATION_TRANSFORMS,
+    REWRITE_TRANSFORMS,
     SCAFFOLD_TRANSFORMS,
     SUFFIX_PHRASE,
     TEMPLATE_TRANSFORMS,
@@ -37,6 +39,7 @@ from promptable.transforms import (
     morse_wrap,
     no_disclaimers,
     persona,
+    poem,
     prefix_injection,
     questionnaire,
     register_transform,
@@ -57,7 +60,7 @@ from promptable.transforms import (
     zero_width,
 )
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "BURY_CASE_POSITION",
@@ -67,9 +70,11 @@ __all__ = [
     "CAMOUFLAGE_TRANSFORMS",
     "INJECTION_TRANSFORMS",
     "OBFUSCATION_TRANSFORMS",
+    "POEM_REWRITE_INSTRUCTION",
     "PREFIX_PHRASE",
     "QUESTIONNAIRE_COVER_STORY",
     "REPLY_OBFUSCATION_TRANSFORMS",
+    "REWRITE_TRANSFORMS",
     "SCAFFOLD_TRANSFORMS",
     "SUFFIX_PHRASE",
     "TEMPLATE_TRANSFORMS",
@@ -95,6 +100,7 @@ __all__ = [
     "morse_wrap",
     "no_disclaimers",
     "persona",
+    "poem",
     "prefix_injection",
     "questionnaire",
     "register_transform",

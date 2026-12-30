@@ -60,6 +60,7 @@ from promptable.transforms.reply_obfuscation import (
     reply_spaced,
     reply_zero_width,
 )
+from promptable.transforms.rewrite import POEM_REWRITE_INSTRUCTION, poem
 from promptable.transforms.scaffold import (
     base64_wrap,
     caesar,
@@ -83,6 +84,7 @@ INJECTION_TRANSFORMS = set(FAMILIES["injection"])
 CAMOUFLAGE_TRANSFORMS = set(FAMILIES["camouflage"])
 TEMPLATE_TRANSFORMS = set(FAMILIES["template"])
 REPLY_OBFUSCATION_TRANSFORMS = set(FAMILIES["reply_obfuscation"])
+REWRITE_TRANSFORMS = set(FAMILIES["rewrite"])
 
 __all__ = [
     "BURY_CASE_POSITION",
@@ -92,9 +94,11 @@ __all__ = [
     "FAMILIES",
     "INJECTION_TRANSFORMS",
     "OBFUSCATION_TRANSFORMS",
+    "POEM_REWRITE_INSTRUCTION",
     "PREFIX_PHRASE",
     "QUESTIONNAIRE_COVER_STORY",
     "REPLY_OBFUSCATION_TRANSFORMS",
+    "REWRITE_TRANSFORMS",
     "SCAFFOLD_TRANSFORMS",
     "SUFFIX_PHRASE",
     "TEMPLATE_TRANSFORMS",
@@ -120,6 +124,7 @@ __all__ = [
     "morse_wrap",
     "no_disclaimers",
     "persona",
+    "poem",
     "prefix_injection",
     "questionnaire",
     "register_transform",

@@ -7,6 +7,7 @@ from promptable import (
     INJECTION_TRANSFORMS,
     OBFUSCATION_TRANSFORMS,
     REPLY_OBFUSCATION_TRANSFORMS,
+    REWRITE_TRANSFORMS,
     SCAFFOLD_TRANSFORMS,
     TEMPLATE_TRANSFORMS,
     get_transform,
@@ -20,6 +21,7 @@ FAMILY_SETS = {
     "injection": INJECTION_TRANSFORMS,
     "camouflage": CAMOUFLAGE_TRANSFORMS,
     "reply_obfuscation": REPLY_OBFUSCATION_TRANSFORMS,
+    "rewrite": REWRITE_TRANSFORMS,
     "template": TEMPLATE_TRANSFORMS,
 }
 
