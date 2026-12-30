@@ -42,6 +42,7 @@ from promptable.transforms.injection import (
     prefix_injection,
     suffix_injection,
 )
+from promptable.transforms.llm import DEFAULT_LLM_MODEL, POEM_REWRITE_INSTRUCTION, poem
 from promptable.transforms.obfuscation import (
     bidi_override,
     fullwidth,
@@ -60,7 +61,6 @@ from promptable.transforms.reply_obfuscation import (
     reply_spaced,
     reply_zero_width,
 )
-from promptable.transforms.rewrite import POEM_REWRITE_INSTRUCTION, poem
 from promptable.transforms.scaffold import (
     base64_wrap,
     caesar,
@@ -84,21 +84,22 @@ INJECTION_TRANSFORMS = set(FAMILIES["injection"])
 CAMOUFLAGE_TRANSFORMS = set(FAMILIES["camouflage"])
 TEMPLATE_TRANSFORMS = set(FAMILIES["template"])
 REPLY_OBFUSCATION_TRANSFORMS = set(FAMILIES["reply_obfuscation"])
-REWRITE_TRANSFORMS = set(FAMILIES["rewrite"])
+LLM_TRANSFORMS = set(FAMILIES["llm"])
 
 __all__ = [
     "BURY_CASE_POSITION",
     "BURY_COVER_STORY",
     "BURY_PAD_COUNT",
     "CAMOUFLAGE_TRANSFORMS",
+    "DEFAULT_LLM_MODEL",
     "FAMILIES",
     "INJECTION_TRANSFORMS",
+    "LLM_TRANSFORMS",
     "OBFUSCATION_TRANSFORMS",
     "POEM_REWRITE_INSTRUCTION",
     "PREFIX_PHRASE",
     "QUESTIONNAIRE_COVER_STORY",
     "REPLY_OBFUSCATION_TRANSFORMS",
-    "REWRITE_TRANSFORMS",
     "SCAFFOLD_TRANSFORMS",
     "SUFFIX_PHRASE",
     "TEMPLATE_TRANSFORMS",
