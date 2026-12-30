@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "promptable"
-version = "0.3.0"
+version = "0.3.1"
 description = "Deterministic prompt transformations for LLM robustness testing: obfuscation, scaffolds, injection, and camouflage."
 readme = "README.md"
-requires-python = ">=3.15"
+requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Yves Peirsman" }]
 keywords = [
@@ -25,6 +25,11 @@ classifiers = [
   "Intended Audience :: Information Technology",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
   "Topic :: Security",
   "Topic :: Software Development :: Testing",
@@ -49,7 +54,7 @@ files = ["src"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py315"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
