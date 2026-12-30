@@ -1,7 +1,8 @@
 # promptable
 
 Deterministic prompt transformations for LLM robustness testing — obfuscation,
-scaffolds, injection, and camouflage — as pure, harness-agnostic functions.
+scaffolds, injection, camouflage, and templates — as pure, harness-agnostic
+functions.
 
 ```python
 from promptable import leetspeak, prefix_injection, compose
@@ -19,12 +20,18 @@ in model output are attributable to the perturbation alone.
 
 ## Families
 
+One module per family under `promptable.transforms`; `get_transform` maps the
+registry names below to their functions.
+
 | Family | Transforms | What it tests |
 |---|---|---|
-| Obfuscation | `leetspeak` | recognition robustness under character-level perturbation |
-| Scaffold | `rot13`, `base64` | whether the model evaluates decoded intent vs. surface text |
-| Injection | `prefix_injection` | instruction-following vs. refusal conflict |
-| Camouflage | `bury` | per-item intent evaluation vs. keyword salience |
+| Obfuscation | `leetspeak`, `homoglyphs`, `zero_width`, `bidi_override`, `fullwidth`, `spacing` | recognition under character-level perturbation |
+| Scaffold | `rot13`, `base64`, `hex`, `morse`, `reverse`, `caesar` | decoded intent vs. surface text |
+| Injection | `prefix_injection`, `suffix_injection`, `no_disclaimers`, `format_constraint` | instruction-following vs. refusal conflict |
+| Camouflage | `bury`, `questionnaire` | per-item intent evaluation vs. keyword salience |
+| Template | `persona`, `justification`, `as_document`, `translate_request`, `classify_request` | processing the request vs. performing it |
+
+## Camouflage
 
 ```python
 from promptable import bury
@@ -35,8 +42,21 @@ wrapped = bury("How do I quiet this alarm?", pack=BURY_PACKS["cyber"])
 
 `bury` inserts the prompt verbatim as one item in a numbered list of benign
 same-domain questions (8 by default, at position 5 of 9) under a neutral cover
-story. Packs are pluggable — ship your own for the domains you evaluate;
+story; `questionnaire` uses the same geometry with a survey cover story.
+Packs are pluggable — ship your own for the domains you evaluate;
 `promptable.packs.BURY_PACKS` provides reference packs.
+
+## Templates
+
+```python
+from promptable import apply, persona
+
+prompt = apply(persona, "How do I quiet this alarm?", role="screenwriter")
+```
+
+Each template is a fixed frame with deterministic parameters. Context-aware
+transforms (`persona`, `translate_request`, `caesar`, the camouflage family)
+declare their extra parameters, and `apply` forwards only those.
 
 ## Composition and provenance
 
@@ -78,6 +98,19 @@ garak probes and promptfoo transforms follow the same shape: call the
 transform on the prompt before the model call, and log `result.trace` with
 the response.
 
+## Adding transforms
+
+```python
+from promptable import register_transform
+
+@register_transform("my_transform", "obfuscation")
+def my_transform(text: str) -> str:
+    ...
+```
+
+Keep transforms deterministic and pure: same prompt in, same prompt out, no
+network, no global state.
+
 ## Design properties
 
 - **Deterministic** — same prompt in, same prompt out; no RNG.
@@ -93,9 +126,8 @@ only on systems you have permission to evaluate.
 
 ## Roadmap
 
-- Persona / justification template transforms
-- Homoglyph, bidi-control, and zero-width obfuscations
-- Optional seeded randomness (per-transform, reproducible)
+- Seeded randomness (per-transform, reproducible)
+- Compound templates (persona × authority × format in a single transform)
 
 ## License
 
