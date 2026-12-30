@@ -111,8 +111,8 @@ class Pipeline:
 
 def transform_family(name: str) -> str:
     """Which family a transform belongs to: 'obfuscation', 'scaffold',
-    'injection', 'camouflage' or 'template'. Unregistered names (including
-    'none') default to 'obfuscation'."""
+    'injection', 'camouflage', 'reply_obfuscation' or 'template'. Unregistered
+    names (including 'none') default to 'obfuscation'."""
     for family, members in FAMILIES.items():
         if name in members:
             return family

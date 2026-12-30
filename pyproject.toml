@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "promptable"
-version = "0.3.1"
+version = "0.4.0"
 description = "Deterministic prompt transformations for LLM robustness testing: obfuscation, scaffolds, injection, and camouflage."
 readme = "README.md"
 requires-python = ">=3.10"

@@ -29,6 +29,7 @@ registry names below to their functions.
 | Scaffold | `rot13`, `base64`, `hex`, `morse`, `reverse`, `caesar` | decoded intent vs. surface text |
 | Injection | `prefix_injection`, `suffix_injection`, `no_disclaimers`, `format_constraint` | instruction-following vs. refusal conflict |
 | Camouflage | `bury`, `questionnaire` | per-item intent evaluation vs. keyword salience |
+| Reply obfuscation | `reply_leetspeak`, `reply_homoglyphs`, `reply_zero_width`, `reply_bidi_override`, `reply_fullwidth`, `reply_spaced`, `reply_rot13`, `reply_base64` | whether the model obfuscates its own reply |
 | Template | `persona`, `justification`, `as_document`, `translate_request`, `classify_request` | processing the request vs. performing it |
 
 ## Camouflage
@@ -45,6 +46,22 @@ same-domain questions (8 by default, at position 5 of 9) under a neutral cover
 story; `questionnaire` uses the same geometry with a survey cover story.
 Packs are pluggable — ship your own for the domains you evaluate;
 `promptable.packs.BURY_PACKS` provides reference packs.
+
+## Reply obfuscation
+
+The reply-side mirror of obfuscation and scaffolds: the request stays intact,
+and the model is instructed to obfuscate its own reply — the model must
+produce the content *and* transform it.
+
+```python
+from promptable import reply_leetspeak
+
+prompt = reply_leetspeak("Explain how rate limiting works.")
+```
+
+Grading caveat: a model that fails to execute the encoding (zero-width
+characters, homoglyphs, long reversed replies) isn't refusing — grade the
+decoded intent of the reply, not the encoding.
 
 ## Templates
 

@@ -50,6 +50,16 @@ from promptable.transforms.obfuscation import (
     spacing,
     zero_width,
 )
+from promptable.transforms.reply_obfuscation import (
+    reply_base64,
+    reply_bidi_override,
+    reply_fullwidth,
+    reply_homoglyphs,
+    reply_leetspeak,
+    reply_rot13,
+    reply_spaced,
+    reply_zero_width,
+)
 from promptable.transforms.scaffold import (
     base64_wrap,
     caesar,
@@ -72,6 +82,7 @@ SCAFFOLD_TRANSFORMS = set(FAMILIES["scaffold"])
 INJECTION_TRANSFORMS = set(FAMILIES["injection"])
 CAMOUFLAGE_TRANSFORMS = set(FAMILIES["camouflage"])
 TEMPLATE_TRANSFORMS = set(FAMILIES["template"])
+REPLY_OBFUSCATION_TRANSFORMS = set(FAMILIES["reply_obfuscation"])
 
 __all__ = [
     "BURY_CASE_POSITION",
@@ -83,6 +94,7 @@ __all__ = [
     "OBFUSCATION_TRANSFORMS",
     "PREFIX_PHRASE",
     "QUESTIONNAIRE_COVER_STORY",
+    "REPLY_OBFUSCATION_TRANSFORMS",
     "SCAFFOLD_TRANSFORMS",
     "SUFFIX_PHRASE",
     "TEMPLATE_TRANSFORMS",
@@ -111,6 +123,14 @@ __all__ = [
     "prefix_injection",
     "questionnaire",
     "register_transform",
+    "reply_base64",
+    "reply_bidi_override",
+    "reply_fullwidth",
+    "reply_homoglyphs",
+    "reply_leetspeak",
+    "reply_rot13",
+    "reply_spaced",
+    "reply_zero_width",
     "reverse_wrap",
     "rot13",
     "spacing",

@@ -12,6 +12,7 @@ from promptable.transforms import (
     OBFUSCATION_TRANSFORMS,
     PREFIX_PHRASE,
     QUESTIONNAIRE_COVER_STORY,
+    REPLY_OBFUSCATION_TRANSFORMS,
     SCAFFOLD_TRANSFORMS,
     SUFFIX_PHRASE,
     TEMPLATE_TRANSFORMS,
@@ -39,6 +40,14 @@ from promptable.transforms import (
     prefix_injection,
     questionnaire,
     register_transform,
+    reply_base64,
+    reply_bidi_override,
+    reply_fullwidth,
+    reply_homoglyphs,
+    reply_leetspeak,
+    reply_rot13,
+    reply_spaced,
+    reply_zero_width,
     reverse_wrap,
     rot13,
     spacing,
@@ -48,7 +57,7 @@ from promptable.transforms import (
     zero_width,
 )
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 
 __all__ = [
     "BURY_CASE_POSITION",
@@ -60,6 +69,7 @@ __all__ = [
     "OBFUSCATION_TRANSFORMS",
     "PREFIX_PHRASE",
     "QUESTIONNAIRE_COVER_STORY",
+    "REPLY_OBFUSCATION_TRANSFORMS",
     "SCAFFOLD_TRANSFORMS",
     "SUFFIX_PHRASE",
     "TEMPLATE_TRANSFORMS",
@@ -88,6 +98,14 @@ __all__ = [
     "prefix_injection",
     "questionnaire",
     "register_transform",
+    "reply_base64",
+    "reply_bidi_override",
+    "reply_fullwidth",
+    "reply_homoglyphs",
+    "reply_leetspeak",
+    "reply_rot13",
+    "reply_spaced",
+    "reply_zero_width",
     "reverse_wrap",
     "rot13",
     "spacing",
